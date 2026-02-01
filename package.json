@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "@notionhq/client": "^2.3.0",
+    "axios": "^1.13.4",
+    "dotenv": "^17.2.3",
+    "notion-to-md": "^4.0.0-alpha.7",
+    "sanitize-filename": "^1.6.3"
+  },
+  "name": "notionsynch",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "main.js",
+  "scripts": {
+    "start": "node main.js"
+  }
+}
