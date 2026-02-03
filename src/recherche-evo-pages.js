@@ -1,7 +1,6 @@
 import dotenv from "dotenv";
 dotenv.config();
 import { Client } from "@notionhq/client";
-import { processChanges } from "./analyse-notion.js";
 import fs from "fs";
 
 
@@ -17,7 +16,7 @@ async function getRootPage(pageIdNotion, pagesMap) {
   const page = await notion.pages.retrieve({ page_id: pageIdNotion });
   const titleObj = page.properties.title || page.properties.Name;
   const title = titleObj?.title[0]?.plain_text || "Sans titre";
-  
+
   pagesMap[pageIdNotion] = {
     id: pageIdNotion,
     name: title,
@@ -67,7 +66,7 @@ async function getTreeState(blockId, pagesMap = {}, currentPath = "") {
 // Fonction principale
 // =======================================================================
 
-export async function rechercheDiff() {
+export async function rechercheEvoPages() {
 
   console.log("🔍 Analyse de l'arborescence Notion...");
   const currentState = {};
@@ -75,7 +74,7 @@ export async function rechercheDiff() {
   await getRootPage(process.env.NOTION_PAGE_ID, currentState);
   // 2. Puis explore ses enfants (récursif)
   await getTreeState(process.env.NOTION_PAGE_ID, currentState, currentState[process.env.NOTION_PAGE_ID].name);
-  
+
 
   // On charge l'état précédent à partir du fichier JSON
   let previousState = {};
@@ -106,15 +105,17 @@ export async function rechercheDiff() {
   console.log("\n--- Rapport de modifications ---");
   console.log("🆕 Ajouts :\n ", added.length > 0 ? added.map(p => p.name).join("\n  ") : "Aucun");
   console.log("🔄 Modifiés :\n ", modified.length > 0 ? added.map(p => p.name).join("\n  ") : "Aucun");
-  console.log("🗑️ Supprimés :\n ", deleted.length > 0 ? added.map(p => p.name).join("\n  ") : "Aucun");
+  console.log("🗑️  Supprimés :\n ", deleted.length > 0 ? added.map(p => p.name).join("\n  ") : "Aucun");
 
   // On appelle le processeur
-  console.log("🔄 == lancement du processeur == \n ");
-  await processChanges(added, modified, deleted);
+  //console.log("🔄 == lancement du processeur == \n ");
+  //await processChanges(added, modified, deleted);
 
   // On sauvegarde l'état actuel dans le fichier JSON
   fs.writeFileSync(SCAN_FILE, JSON.stringify(currentState, null, 2));
   console.log(`\n✅ Scan terminé. État enregistré dans ${SCAN_FILE}`);
+
+  return { added, modified, deleted, currentState }
 }
 
-//rechercheDiff();
+//rechercheEvoPages();

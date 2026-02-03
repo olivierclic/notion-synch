@@ -10,7 +10,8 @@ import path from 'path';
  * @param {string, string}, nom du dossier a traiter, titre de la page
  * @returns {Promise<void>}
  */
-async function PostTraitement(nomDossier,titrePage) {
+
+async function PostTraitement(nomDossier, titrePage) {
   try {
     // Définition des chemins
     const outputDir = path.join("output", nomDossier);
@@ -106,9 +107,9 @@ async function PostTraitement(nomDossier,titrePage) {
 
       // Remplacement par balise HTML5 avec le nouveau nom
       const baliseVideo = `<video controls width="100%">
-  <source src="./${nouveauNom}" type="video/mp4">
-  Votre navigateur ne supporte pas la balise vidéo.
-</video>`;
+      <source src="./${nouveauNom}" type="video/mp4">
+      Votre navigateur ne supporte pas la balise vidéo.
+      </video>`;
 
       contenu = contenu.replace(video.matchComplet, baliseVideo);
       console.log(`  🎥 Conversion de ${nouveauNom} en balise <video>`);
